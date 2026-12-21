@@ -90,34 +90,30 @@ export const en: Dictionary = {
   voice: {
     eyebrow: 'New · Voice-to-Split',
     heading: 'Say the shift. Tipza fills in the split.',
-    lead: 'Tap the voice button, say the total and who worked, and the New Split screen fills itself in: matched to your team and ready to review.',
+    lead: 'Speak your shift once, then review the filled-in split.',
     features: [
       {
         heading: 'One tap to talk',
-        body: 'The round voice button sits on the right of the bottom bar. Tap it and the bar turns into a live waveform. Tap again to stop.',
+        body: 'Tap the voice button to start and stop.',
       },
       {
         heading: 'Dictate and fill',
-        body: 'Say the total, who worked, their hours or weights, and the date. Tipza matches the names to your existing team members.',
+        body: 'Say the total, team, hours, and date.',
       },
       {
         heading: 'Fix it by voice',
-        body: 'Tweak the total, change someone’s hours, or add or remove a teammate without retyping.',
+        body: 'Tweak hours or teammates without retyping.',
       },
       {
         heading: 'You stay in control',
-        body: 'Tipza doesn’t talk back. You review every number, then swipe to approve.',
+        body: 'Review every number, then swipe to approve.',
       },
     ],
     stepsLabel: 'Voice-to-Split demo steps',
     steps: ['Speak', 'Auto-fill', 'Edit by voice', 'Approve'],
     play: 'Play demo',
     pause: 'Pause demo',
-    packaging: [
-      '3 free voice splits on Free',
-      'Unlimited voice splits with Tipza Pro',
-      'Works in EN, DE, ES, TR',
-    ],
+    packaging: ['3 free voice splits', 'Unlimited with Pro', 'EN · DE · ES · TR'],
     demo: {
       label:
         'Animated demo: a manager says "€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4." Tipza fills in the New Split screen with the matched team members and their hours, then a spoken follow-up changes Maya to 6.5 hours and adds Lukas for 3 hours before the split is approved.',

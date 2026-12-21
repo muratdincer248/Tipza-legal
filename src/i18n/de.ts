@@ -90,34 +90,30 @@ export const de: Dictionary = {
   voice: {
     eyebrow: 'Neu · Voice-to-Split',
     heading: 'Schicht einsprechen. Tipza füllt den Split aus.',
-    lead: 'Tippe auf den Sprach-Button, sag den Betrag und wer gearbeitet hat – und der Bildschirm „Neuer Split“ füllt sich von selbst: passend zu deinem Team und bereit zur Prüfung.',
+    lead: 'Schicht einmal einsprechen, dann den ausgefüllten Split prüfen.',
     features: [
       {
         heading: 'Ein Tipp zum Sprechen',
-        body: 'Der runde Sprach-Button sitzt rechts in der unteren Leiste. Antippen, und die Leiste wird zur Live-Wellenform. Nochmal tippen zum Stoppen.',
+        body: 'Sprach-Button antippen zum Starten und Stoppen.',
       },
       {
         heading: 'Einsprechen und ausfüllen',
-        body: 'Sag Betrag, wer gearbeitet hat, Stunden oder Gewichtungen und das Datum. Tipza ordnet die Namen deinen bestehenden Teammitgliedern zu.',
+        body: 'Betrag, Team, Stunden und Datum ansagen.',
       },
       {
         heading: 'Per Sprache korrigieren',
-        body: 'Betrag anpassen, Stunden ändern, jemanden hinzufügen oder entfernen – ohne neu zu tippen.',
+        body: 'Stunden oder Team ändern, ohne zu tippen.',
       },
       {
         heading: 'Du behältst die Kontrolle',
-        body: 'Tipza antwortet nicht per Sprache. Du prüfst jede Zahl und wischst dann zum Bestätigen.',
+        body: 'Jede Zahl prüfen, dann zum Bestätigen wischen.',
       },
     ],
     stepsLabel: 'Schritte der Voice-to-Split-Demo',
     steps: ['Sprechen', 'Ausfüllen', 'Korrigieren', 'Bestätigen'],
     play: 'Demo abspielen',
     pause: 'Demo pausieren',
-    packaging: [
-      '3 kostenlose Sprach-Splits in Free',
-      'Unbegrenzte Sprach-Splits mit Tipza Pro',
-      'Funktioniert auf DE, EN, ES, TR',
-    ],
+    packaging: ['3 kostenlose Sprach-Splits', 'Unbegrenzt mit Pro', 'DE · EN · ES · TR'],
     demo: {
       label:
         'Animierte Demo: Eine Schichtleitung sagt „340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.“ Tipza füllt den Bildschirm „Neuer Split“ mit den zugeordneten Teammitgliedern und ihren Stunden aus. Eine gesprochene Korrektur setzt Maya auf 6,5 Stunden und fügt Lukas mit 3 Stunden hinzu, bevor der Split bestätigt wird.',
