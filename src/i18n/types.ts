@@ -83,15 +83,13 @@ export interface Dictionary {
       followUpLabel: string;
       prompt: string;
       followUp: string;
-      listening: string;
-      filled: string;
       approved: string;
       screenTitle: string;
       date: string;
       team: string;
+      /** Helper line under the team member rows. */
+      hoursHint: string;
       swipe: string;
-      /** Follows the free voice split counter, e.g. `3 left`. */
-      left: string;
     };
   };
 

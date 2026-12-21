@@ -12,45 +12,26 @@ const { demo } = copy;
 
 const intlLocale = locale === 'de' ? 'de-DE' : 'en-IE';
 const money = new Intl.NumberFormat(intlLocale, { style: 'currency', currency: 'EUR' });
-const hours = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 1 });
+const number = new Intl.NumberFormat(intlLocale, { maximumFractionDigits: 1 });
 
 /*
- * The demo shift: what the spoken prompt says, then what the follow-up edit
- * changes it to. Shares are computed here so the screen always adds up to the
- * total in every locale.
+ * The demo shift. Hours start at 0 while Tipza listens, take the spoken
+ * values once the screen fills in, and the follow-up edit moves Maya to 6.5
+ * and adds Lukas.
  */
 const TOTAL = 340;
-const spoken: [string, number][] = [
-  ['Alex', 8],
-  ['Maya', 6],
-  ['Sam', 4],
-];
-const edited: [string, number][] = [
-  ['Alex', 8],
-  ['Maya', 6.5],
-  ['Sam', 4],
-  ['Lukas', 3],
-];
-
-const shares = (team: [string, number][]) => {
-  const totalHours = team.reduce((sum, [, h]) => sum + h, 0);
-  return new Map(team.map(([name, h]) => [name, Math.round((TOTAL * h * 100) / totalHours) / 100]));
-};
-const before = shares(spoken);
-const after = shares(edited);
-
-const rows = edited.map(([name, h]) => {
-  const original = spoken.find(([n]) => n === name);
-  return {
-    name,
-    added: !original,
-    hoursBefore: original ? `${hours.format(original[1])} h` : '',
-    hoursAfter: `${hours.format(h)} h`,
-    hoursChanged: !!original && original[1] !== h,
-    shareBefore: before.has(name) ? money.format(before.get(name)!) : '',
-    shareAfter: money.format(after.get(name)!),
-  };
-});
+const rows = [
+  { name: 'Alex', spoken: 8, edited: 8 },
+  { name: 'Maya', spoken: 6, edited: 6.5 },
+  { name: 'Sam', spoken: 4, edited: 4 },
+  { name: 'Lukas', spoken: null, edited: 3 },
+].map((row) => ({
+  name: row.name,
+  added: row.spoken === null,
+  changed: row.spoken !== null && row.spoken !== row.edited,
+  spoken: row.spoken === null ? '' : number.format(row.spoken),
+  edited: number.format(row.edited),
+}));
 
 const [openQuote, closeQuote] = locale === 'de' ? ['„', '“'] : ['“', '”'];
 const promptWords = demo.prompt.split(' ');
@@ -122,69 +103,56 @@ const wave = [
 
               <div class="ns-header">
                 <span class="ns-back">
-                  <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                 </span>
                 <span class="ns-title">{demo.screenTitle}</span>
-                <span class="ns-count">
-                  <span class="voice-mini-orb"><i></i><i></i><i></i></span>
-                  <span class="swap">
-                    <span class="swap-a">3</span>
-                    <span class="swap-b">2</span>
-                  </span>
-                  {demo.left}
+                <span class="ns-orb">
+                  <i></i><i></i><i></i>
                 </span>
-              </div>
-
-              <div class="ns-chip">
-                <span class="ns-chip-listening"><span class="ns-rec"></span>{demo.listening}</span>
-                <span class="ns-chip-filled"><span class="ns-check">✓</span>{demo.filled}</span>
-                <span class="ns-chip-approved"><span class="ns-check">✓</span>{demo.approved}</span>
               </div>
 
               <div class="ns-field">
-                <span class="ns-field-icon">€</span>
+                <span class="ns-field-icon ns-field-icon--euro">€</span>
                 <span class="fill" style="--d:0">{money.format(TOTAL)}</span>
+                <svg class="ns-edit" viewBox="0 0 16 16"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 0l.5.5a1.6 1.6 0 0 1 0 2.3l-7.6 7.6-3.3.8.8-3.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="m9.4 3.8 2.8 2.8" stroke="currentColor" stroke-width="1.7"></path></svg>
               </div>
               <div class="ns-field">
                 <span class="ns-field-icon">
-                  <svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+                  <svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="12" rx="3"></rect><rect x="4" y="0.8" width="1.8" height="3.4" rx="0.9"></rect><rect x="10.2" y="0.8" width="1.8" height="3.4" rx="0.9"></rect><g fill="#f3ede8"><circle cx="5" cy="8.2" r="1"></circle><circle cx="8" cy="8.2" r="1"></circle><circle cx="11" cy="8.2" r="1"></circle><circle cx="5" cy="11.2" r="1"></circle><circle cx="8" cy="11.2" r="1"></circle></g></svg>
                 </span>
                 <span class="fill" style="--d:1">{demo.date}</span>
+                <svg class="ns-edit" viewBox="0 0 16 16"><path d="M10.6 2.6a1.6 1.6 0 0 1 2.3 0l.5.5a1.6 1.6 0 0 1 0 2.3l-7.6 7.6-3.3.8.8-3.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="m9.4 3.8 2.8 2.8" stroke="currentColor" stroke-width="1.7"></path></svg>
               </div>
 
               <div class="ns-team">
                 <span class="ns-team-title">{demo.team}</span>
                 {
                   rows.map((row, i) => (
-                    <div class:list={['ns-row', { 'ns-row--added': row.added }]}>
-                      <span class="ns-avatar">{row.name.charAt(0)}</span>
-                      <span class="ns-name fill" style={`--d:${i + 2}`}>
-                        {row.name}
-                        <span class="ns-match">✓</span>
-                      </span>
-                      <span class="ns-hours fill" style={`--d:${i + 2}`}>
-                        {row.hoursChanged ? (
-                          <span class="swap swap--changed">
-                            <span class="swap-a">{row.hoursBefore}</span>
-                            <span class="swap-b">{row.hoursAfter}</span>
-                          </span>
-                        ) : (
-                          row.hoursAfter
-                        )}
-                      </span>
-                      <span class="ns-share fill" style={`--d:${i + 2}`}>
-                        {row.added ? (
-                          row.shareAfter
-                        ) : (
-                          <span class="swap swap--changed">
-                            <span class="swap-a">{row.shareBefore}</span>
-                            <span class="swap-b">{row.shareAfter}</span>
-                          </span>
-                        )}
+                    <div class:list={['ns-row', { 'ns-row--added': row.added, 'ns-row--changed': row.changed }]} style={`--d:${i + 2}`}>
+                      <span class="ns-name">{row.name}</span>
+                      <span class="ns-stepper">
+                        <span class="ns-step ns-step--minus">
+                          <svg viewBox="0 0 12 12"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                        </span>
+                        <span class="ns-pill">
+                          {row.added ? (
+                            row.edited
+                          ) : (
+                            <span class="hours">
+                              <span class="hours-zero">0</span>
+                              <span class="hours-spoken">{row.spoken}</span>
+                              <span class="hours-edited">{row.edited}</span>
+                            </span>
+                          )}
+                        </span>
+                        <span class="ns-step ns-step--plus">
+                          <svg viewBox="0 0 12 12"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+                        </span>
                       </span>
                     </div>
                   ))
                 }
+                <p class="ns-hint">{demo.hoursHint}</p>
               </div>
 
               <div class="ns-swipe">
@@ -193,22 +161,8 @@ const wave = [
                 </span>
                 <span class="ns-swipe-text">{demo.swipe}</span>
                 <span class="ns-swipe-done">✓ {demo.approved}</span>
-              </div>
-
-              <div class="ns-nav">
-                <div class="ns-nav-pill">
-                  <span class="ns-nav-icons">
-                    <svg viewBox="0 0 20 20"><path d="M3.5 16.5 10 3l6.5 13.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><circle cx="10" cy="11.5" r="1.4"></circle></svg>
-                    <svg viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"></rect><path d="M3 8.5h14M7 2.5v3M13 2.5v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
-                    <svg viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle><circle cx="13.5" cy="8" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M2.8 16.5c.6-2.8 2.4-4.2 4.7-4.2s4.1 1.4 4.7 4.2M12.5 12.4c2.3-.3 4 1 4.7 3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
-                    <svg viewBox="0 0 20 20"><path d="M4 16V10M10 16V4M16 16v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-                  </span>
-                  <span class="ns-wave">
-                    {wave.map((h, i) => <i style={`--h:${h};--i:${i}`} />)}
-                  </span>
-                </div>
-                <span class="ns-orb">
-                  <i></i><i></i><i></i>
+                <span class="ns-wave">
+                  {wave.map((h, i) => <i style={`--h:${h};--i:${i}`} />)}
                 </span>
               </div>
             </div>
@@ -597,7 +551,7 @@ const wave = [
     align-items: center;
     justify-content: center;
     gap: 1.5px;
-    background: linear-gradient(145deg, var(--ok-bright), var(--ok));
+    background: var(--ink);
   }
 
   .voice-mini-orb i {
@@ -609,6 +563,14 @@ const wave = [
 
   .voice-mini-orb i:nth-child(2) {
     height: 8px;
+  }
+
+  .voice-bubble--edit .voice-mini-orb {
+    background: #fff;
+  }
+
+  .voice-bubble--edit .voice-mini-orb i {
+    background: var(--ink);
   }
 
   /* --------------------------------------------------------------- phone */
@@ -626,12 +588,15 @@ const wave = [
   }
 
   .phone-screen {
+    --card-line: #ebe0d7;
+    --soft: #eee5dd;
+    --taupe: #c19d81;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     height: 580px;
-    padding: 12px 14px 14px;
+    padding: 12px 14px 16px;
     border-radius: 36px;
     background: var(--screen);
     overflow: hidden;
@@ -661,19 +626,22 @@ const wave = [
 
   .ns-header {
     display: grid;
-    grid-template-columns: 30px 1fr auto;
+    grid-template-columns: 34px 1fr 34px;
     align-items: center;
     gap: 8px;
-    margin-top: 4px;
+    margin: 4px -14px 2px;
+    padding: 0 14px 10px;
+    border-bottom: 1px solid var(--card-line);
   }
 
   .ns-back {
-    width: 30px;
-    height: 30px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
     display: grid;
     place-items: center;
-    background: var(--neutral-10);
+    background: var(--soft);
+    color: var(--ink);
   }
 
   .ns-back svg {
@@ -682,228 +650,209 @@ const wave = [
   }
 
   .ns-title {
-    font-size: 14px;
+    font-family: var(--font-display);
+    font-size: 14.5px;
     font-weight: 700;
+    letter-spacing: -0.01em;
     text-align: center;
   }
 
-  .ns-count {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px 8px 4px 4px;
+  .ns-orb {
+    position: relative;
+    width: 34px;
+    height: 34px;
     border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5px;
+    background: var(--ink);
+  }
+
+  .ns-orb i {
+    width: 2.5px;
+    height: 9px;
+    border-radius: 2px;
     background: #fff;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--ink-muted);
   }
 
-  .ns-count .swap {
-    color: var(--ink);
+  .ns-orb i:nth-child(2) {
+    height: 15px;
   }
 
-  .ns-chip {
-    align-self: center;
-    display: grid;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .ns-chip > span {
-    grid-area: 1 / 1;
-    justify-self: center;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
+  .ns-orb::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
     border-radius: 999px;
-    white-space: nowrap;
+    border: 2px solid rgba(10, 7, 5, 0.35);
     opacity: 0;
-    transition: opacity 250ms ease;
-  }
-
-  .ns-chip-listening {
-    background: rgba(255, 91, 41, 0.12);
-    color: #c43d14;
-  }
-
-  .ns-chip-filled,
-  .ns-chip-approved {
-    background: rgba(6, 188, 120, 0.14);
-    color: var(--ok);
-  }
-
-  [data-stage='listen'] .ns-chip-listening,
-  [data-stage='edit'] .ns-chip-listening,
-  [data-stage='filled'] .ns-chip-filled,
-  [data-stage='approved'] .ns-chip-approved {
-    opacity: 1;
-  }
-
-  .ns-rec {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ff5b29;
-  }
-
-  .ns-check {
-    font-weight: 900;
   }
 
   .ns-field {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: 14px;
-    background: #fff;
+    border: 1px solid var(--card-line);
+    background: var(--screen);
+    font-family: var(--font-display);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   .ns-field-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    display: grid;
+    display: inline-grid;
     place-items: center;
-    background: var(--neutral-05);
-    color: var(--ink-muted);
-    font-size: 13px;
-    font-weight: 800;
+    width: 18px;
+    color: var(--taupe);
+  }
+
+  .ns-field-icon--euro {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .ns-field-icon svg {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  .ns-edit {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    color: var(--ink);
   }
 
   .ns-team {
     display: flex;
     flex-direction: column;
-    padding: 10px 12px 4px;
+    padding: 12px 14px 0;
     border-radius: 16px;
-    background: #fff;
+    border: 1px solid var(--card-line);
+    background: var(--screen);
   }
 
   .ns-team-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
   }
 
   .ns-row {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) auto 68px;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    padding: 7px 0;
-    border-top: 1px solid rgba(10, 7, 5, 0.06);
-    font-size: 12.5px;
-  }
-
-  .ns-avatar {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #ffc832;
-    font-size: 11px;
-    font-weight: 800;
-  }
-
-  .ns-row:nth-of-type(2) .ns-avatar {
-    background: #ffb199;
-  }
-
-  .ns-row:nth-of-type(3) .ns-avatar {
-    background: #c599ff;
-  }
-
-  .ns-row--added .ns-avatar {
-    background: #9fe3c4;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--card-line);
   }
 
   .ns-name {
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
   }
 
-  .ns-match {
-    display: inline-grid;
-    place-items: center;
-    width: 13px;
-    height: 13px;
-    margin-left: 3px;
-    border-radius: 50%;
-    background: var(--ok);
-    color: #fff;
-    font-size: 8px;
-    vertical-align: 1px;
+  .ns-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
-  .ns-hours {
-    padding: 3px 7px;
+  .ns-step {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+  }
+
+  .ns-step svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .ns-step--minus {
+    color: var(--taupe);
+  }
+
+  .ns-step--plus {
+    color: var(--ink);
+  }
+
+  .ns-pill {
+    min-width: 30px;
+    height: 26px;
+    padding: 0 6px;
     border-radius: 8px;
-    background: var(--neutral-05);
-    font-weight: 700;
-    font-size: 11.5px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .ns-hint {
+    margin: 0;
+    padding: 9px 0 11px;
+    font-size: 10.5px;
+    line-height: 1.3;
     text-align: center;
   }
 
-  .ns-share {
-    font-weight: 800;
-    text-align: right;
-    white-space: nowrap;
+  .voice-section .ns-hint {
+    color: var(--ink);
   }
 
   .ns-row--added {
+    max-height: 0;
+    padding-block: 0;
+    border-bottom-width: 0;
+    overflow: hidden;
     opacity: 0;
   }
 
   [data-stage='edit'] .ns-row--added,
   [data-stage='approved'] .ns-row--added {
+    max-height: 44px;
+    padding-block: 8px;
+    border-bottom-width: 1px;
     opacity: 1;
   }
 
-  /* Values that the spoken follow-up changes: both versions share one grid
-     cell so swapping them never moves the layout. */
-  .swap {
+  /* Each pill holds every value it shows during the demo in one grid cell,
+     so changing the hours never moves the layout. */
+  .hours {
     display: inline-grid;
   }
 
-  .swap > span {
+  .hours > span {
     grid-area: 1 / 1;
-  }
-
-  .swap-b,
-  [data-stage='edit'] .swap-a,
-  [data-stage='approved'] .swap-a {
+    text-align: center;
     opacity: 0;
   }
 
-  [data-stage='edit'] .swap-b,
-  [data-stage='approved'] .swap-b {
+  .hours-spoken,
+  [data-stage='listen'] .hours-zero,
+  [data-stage='edit'] .hours-edited,
+  [data-stage='approved'] .hours-edited {
     opacity: 1;
   }
 
-  .ns-count .swap-a {
-    opacity: 1;
-  }
-
-  .ns-count .swap-b {
+  [data-stage='listen'] .hours-spoken,
+  [data-stage='edit'] .hours-spoken,
+  [data-stage='approved'] .hours-spoken {
     opacity: 0;
-  }
-
-  [data-stage='approved'] .ns-count .swap-a {
-    opacity: 0;
-  }
-
-  [data-stage='approved'] .ns-count .swap-b {
-    opacity: 1;
   }
 
   /* Skeletons while listening: text goes transparent, a bar takes its place. */
@@ -926,25 +875,25 @@ const wave = [
     color: transparent;
   }
 
-  [data-stage='listen'] .fill * {
-    visibility: hidden;
-  }
-
   [data-stage='listen'] .fill::after {
     opacity: 1;
   }
+
+  /* --------------------------------- swipe to approve + listening waveform */
 
   .ns-swipe {
     position: relative;
     display: grid;
     align-items: center;
-    height: 46px;
+    height: 48px;
     margin-top: auto;
     border-radius: 999px;
     background: var(--ink);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(10, 7, 5, 0.16);
     transition: background 300ms ease;
   }
 
@@ -968,8 +917,8 @@ const wave = [
 
   .ns-swipe-thumb {
     position: absolute;
-    top: 4px;
-    left: 4px;
+    top: 5px;
+    left: 5px;
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -977,7 +926,7 @@ const wave = [
     place-items: center;
     background: #fff;
     color: var(--ink);
-    transition: left 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: left 700ms cubic-bezier(0.65, 0, 0.35, 1), opacity 250ms ease;
   }
 
   .ns-swipe-thumb svg {
@@ -985,77 +934,16 @@ const wave = [
     height: 16px;
   }
 
-  [data-stage='listen'] .ns-swipe {
-    opacity: 0.35;
-  }
-
-  [data-stage='approved'] .ns-swipe {
-    background: var(--ok);
-  }
-
-  [data-stage='approved'] .ns-swipe-thumb {
-    left: calc(100% - 42px);
-    color: var(--ok);
-  }
-
-  [data-stage='approved'] .ns-swipe-text {
-    opacity: 0;
-  }
-
-  [data-stage='approved'] .ns-swipe-done {
-    opacity: 1;
-  }
-
-  /* ------------------------------------------------ bottom nav + voice orb */
-
-  .ns-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .ns-nav-pill {
-    position: relative;
-    flex: 1 1 auto;
-    height: 50px;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 6px 16px rgba(10, 7, 5, 0.08);
-    overflow: hidden;
-    transition: background 400ms ease;
-  }
-
-  .ns-nav-icons,
   .ns-wave {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
-    transition: opacity 300ms ease, transform 400ms ease;
-  }
-
-  .ns-nav-icons {
-    justify-content: space-around;
-    padding: 0 10px;
-    color: var(--ink-muted);
-  }
-
-  .ns-nav-icons svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-  }
-
-  .ns-nav-icons svg:first-child {
-    color: var(--ok);
-  }
-
-  .ns-wave {
     justify-content: center;
     gap: 3px;
-    padding: 0 16px;
     opacity: 0;
-    transform: scaleX(0.3);
+    transform: scaleX(0.4);
+    transition: opacity 300ms ease, transform 400ms ease;
   }
 
   .ns-wave i {
@@ -1066,49 +954,9 @@ const wave = [
     transform: scaleY(var(--h));
   }
 
-  .ns-orb {
-    position: relative;
-    flex: 0 0 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 3.5px;
-    background: linear-gradient(145deg, var(--ok-bright), var(--ok));
-    box-shadow: 0 8px 18px rgba(2, 146, 92, 0.35);
-    transition: transform 300ms ease;
-  }
-
-  .ns-orb i {
-    width: 3.5px;
-    height: 13px;
-    border-radius: 2px;
-    background: #fff;
-  }
-
-  .ns-orb i:nth-child(2) {
-    height: 21px;
-  }
-
-  .ns-orb::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid rgba(6, 188, 120, 0.55);
+  [data-stage='listen'] :is(.ns-swipe-thumb, .ns-swipe-text),
+  [data-stage='edit'] :is(.ns-swipe-thumb, .ns-swipe-text) {
     opacity: 0;
-  }
-
-  [data-stage='listen'] .ns-nav-pill,
-  [data-stage='edit'] .ns-nav-pill {
-    background: var(--ink);
-  }
-
-  [data-stage='listen'] .ns-nav-icons,
-  [data-stage='edit'] .ns-nav-icons {
-    opacity: 0;
-    transform: scale(0.85);
   }
 
   [data-stage='listen'] .ns-wave,
@@ -1117,13 +965,25 @@ const wave = [
     transform: none;
   }
 
-  [data-stage='listen'] .ns-orb,
-  [data-stage='edit'] .ns-orb {
-    transform: scale(1.06);
-  }
-
   [data-stage='listen'] .ns-orb::after,
   [data-stage='edit'] .ns-orb::after {
+    opacity: 1;
+  }
+
+  [data-stage='approved'] .ns-swipe {
+    background: var(--ok);
+  }
+
+  [data-stage='approved'] .ns-swipe-thumb {
+    left: calc(100% - 43px);
+    color: var(--ok);
+  }
+
+  [data-stage='approved'] .ns-swipe-text {
+    opacity: 0;
+  }
+
+  [data-stage='approved'] .ns-swipe-done {
     opacity: 1;
   }
 
@@ -1161,11 +1021,6 @@ const wave = [
       animation: voice-ring 1400ms ease-out infinite;
     }
 
-    [data-stage='listen'] .ns-rec,
-    [data-stage='edit'] .ns-rec {
-      animation: voice-blink 1s ease-in-out infinite;
-    }
-
     [data-stage='listen'] .voice-bubble--prompt .voice-bubble-text span,
     [data-stage='edit'] .voice-bubble--edit .voice-bubble-text span {
       animation: voice-word 260ms ease-out both;
@@ -1177,21 +1032,40 @@ const wave = [
       animation-delay: calc(var(--d) * 110ms);
     }
 
-    [data-stage='edit'] .swap--changed .swap-a {
+    /* 0 counts up to the spoken hours, one row after another. */
+    [data-stage='filled'] .ns-row .hours-zero {
+      animation: voice-out 200ms ease-out both;
+      animation-delay: calc(var(--d) * 140ms);
+    }
+
+    [data-stage='filled'] .ns-row .hours-spoken {
+      animation: voice-in 200ms ease-out both;
+      animation-delay: calc(var(--d) * 140ms);
+    }
+
+    [data-stage='filled'] .ns-row:not(.ns-row--added) .ns-pill {
+      animation: voice-flash 900ms ease-out;
+      animation-delay: calc(var(--d) * 140ms);
+    }
+
+    [data-stage='edit'] .ns-row--changed .hours-spoken {
       animation: voice-out 220ms ease-out 2100ms both;
     }
 
-    [data-stage='edit'] .swap--changed .swap-b {
+    [data-stage='edit'] .ns-row--changed .hours-edited {
       animation: voice-in 220ms ease-out 2100ms both;
     }
 
-    [data-stage='edit'] .swap--changed {
+    [data-stage='edit'] .ns-row--changed .ns-pill {
       animation: voice-flash 1400ms ease-out 2100ms;
-      border-radius: 6px;
     }
 
     [data-stage='edit'] .ns-row--added {
       animation: voice-row 450ms ease-out 2400ms both;
+    }
+
+    [data-stage='edit'] .ns-row--added .ns-pill {
+      animation: voice-flash 1400ms ease-out 2400ms;
     }
   }
 
@@ -1227,12 +1101,6 @@ const wave = [
     to {
       transform: scale(1.35);
       opacity: 0;
-    }
-  }
-
-  @keyframes voice-blink {
-    50% {
-      opacity: 0.25;
     }
   }
 
@@ -1278,21 +1146,19 @@ const wave = [
 
   @keyframes voice-flash {
     from {
-      background-color: rgba(6, 188, 120, 0.35);
-    }
-    to {
-      background-color: transparent;
+      background-color: #bdeed8;
     }
   }
 
   @keyframes voice-row {
     from {
+      max-height: 0;
+      padding-block: 0;
+      border-bottom-width: 0;
       opacity: 0;
-      transform: translateX(-10px);
     }
-    to {
-      opacity: 1;
-      transform: none;
+    60% {
+      opacity: 0;
     }
   }
 
@@ -1321,9 +1187,9 @@ const wave = [
       padding: 10px 10px 12px;
     }
 
-    .ns-row {
-      grid-template-columns: 24px minmax(0, 1fr) auto 62px;
-      gap: 6px;
+    .ns-step {
+      width: 24px;
+      height: 24px;
     }
   }
 </style>

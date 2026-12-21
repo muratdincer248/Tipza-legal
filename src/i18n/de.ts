@@ -120,19 +120,17 @@ export const de: Dictionary = {
     ],
     demo: {
       label:
-        'Animierte Demo: Eine Schichtleitung sagt „340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.“ Tipza füllt den Bildschirm „Neuer Split“ mit den zugeordneten Teammitgliedern und ihren Anteilen aus. Eine gesprochene Korrektur setzt Maya auf 6,5 Stunden und fügt Lukas mit 3 Stunden hinzu, bevor der Split bestätigt wird.',
+        'Animierte Demo: Eine Schichtleitung sagt „340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.“ Tipza füllt den Bildschirm „Neuer Split“ mit den zugeordneten Teammitgliedern und ihren Stunden aus. Eine gesprochene Korrektur setzt Maya auf 6,5 Stunden und fügt Lukas mit 3 Stunden hinzu, bevor der Split bestätigt wird.',
       youSay: 'Du sagst',
       followUpLabel: 'Korrektur',
       prompt: '340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.',
       followUp: 'Maya auf 6,5 Stunden und Lukas mit 3 Stunden dazu',
-      listening: 'Hört zu …',
-      filled: 'Per Sprache ausgefüllt · bitte prüfen',
       approved: 'Bestätigt',
       screenTitle: 'Neuer Split',
       date: 'Heute',
       team: 'Teammitglieder',
+      hoursHint: 'Arbeitsstunden für jedes Teammitglied hinzufügen.',
       swipe: 'Zum Bestätigen wischen',
-      left: 'übrig',
     },
   },
 

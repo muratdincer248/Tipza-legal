@@ -120,19 +120,17 @@ export const en: Dictionary = {
     ],
     demo: {
       label:
-        'Animated demo: a manager says "€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4." Tipza fills in the New Split screen with the matched team members and their shares, then a spoken follow-up changes Maya to 6.5 hours and adds Lukas for 3 hours before the split is approved.',
+        'Animated demo: a manager says "€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4." Tipza fills in the New Split screen with the matched team members and their hours, then a spoken follow-up changes Maya to 6.5 hours and adds Lukas for 3 hours before the split is approved.',
       youSay: 'You say',
       followUpLabel: 'Follow-up',
       prompt: '€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4.',
       followUp: 'Make Maya 6.5 hours and add Lukas for 3 hours',
-      listening: 'Listening…',
-      filled: 'Filled from your voice · review',
       approved: 'Approved',
       screenTitle: 'New split',
       date: 'Today',
       team: 'Team members',
+      hoursHint: 'Add working hours for each member.',
       swipe: 'Swipe to approve',
-      left: 'left',
     },
   },
 
