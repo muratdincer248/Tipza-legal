@@ -246,6 +246,24 @@
   }
 }
 
+/* Both store badges always show. On small phones they share a row at equal
+   width when the container has room for two, and otherwise stack at equal
+   full width, rather than wrapping into a ragged pair. The download page
+   keeps its own full-width column. */
+@media (max-width: 420px) {
+  :is(.hero, .cta-card, .product-cta) .app-download-mobile {
+    gap: 8px;
+    width: 100%;
+  }
+  :is(.hero, .cta-card, .product-cta) .app-download-mobile .store-btn {
+    flex: 1 1 150px;
+    justify-content: center;
+    padding: 0 10px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
