@@ -120,15 +120,6 @@
   .purpose-item h3 {
     font-size: 20px;
   }
-  /* Make images full-width in the purpose section on mobile */
-  #purpose .card-chip-image {
-    width: 100%;
-    max-width: 100%;
-    max-height: none;
-    margin-left: 0;
-    margin-right: 0;
-    object-fit: contain;
-  }
   .steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-aside { align-items: flex-start; }

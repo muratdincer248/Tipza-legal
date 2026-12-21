@@ -34,20 +34,20 @@ export const de: Dictionary = {
     heading: 'Was Tipza ist und warum es Tipza gibt',
     items: [
       {
-        image: '/assets/images/Fairness.png',
-        imageAlt: 'Fairness',
+        image: '/assets/images/Fairness.jpg',
+        imageAlt: 'Vier Café-Mitarbeitende in Schürzen unterhalten sich am Tresen, einer hält das Trinkgeldglas',
         heading: 'Faire Aufteilung nach den Regeln deines Teams',
         body: 'Jeder Betrieb ist anders. Wähle eine gleichmäßige Aufteilung, nach Stunden, nach Punkten oder mit eigenen Gewichtungen – so, wie dein Team wirklich arbeitet.',
       },
       {
-        image: '/assets/images/Clarity.png',
-        imageAlt: 'Klarheit',
+        image: '/assets/images/Clarity.jpg',
+        imageAlt: 'Zwei Servicekräfte sehen sich gemeinsam die Trinkgeldaufteilung auf einem Handy an',
         heading: 'Nachvollziehbare Berechnungen für alle',
         body: 'Tipza zeigt die Eingaben und die endgültigen Anteile, damit alle die Aufteilung auf einen Blick verstehen.',
       },
       {
-        image: '/assets/images/Speed.png',
-        imageAlt: 'Geschwindigkeit',
+        image: '/assets/images/Speed.jpg',
+        imageAlt: 'Eine Servicekraft schaut bei Feierabend aufs Handy, während ein Kollege die Stühle hochstellt',
         heading: 'In Minuten erledigt, statt lange zu diskutieren',
         body: 'Betrag eingeben, Methode wählen, Ergebnis teilen. Weniger Zeit fürs Rechnen, mehr Zeit für den Schichtabschluss.',
       },

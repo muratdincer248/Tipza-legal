@@ -458,7 +458,15 @@ h1 {
 }
 
 .purpose-item .card-chip-image {
-  margin-bottom: 8px;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius);
+  margin: 0 0 14px;
 }
 
 .purpose-item h3 {

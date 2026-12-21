@@ -34,20 +34,20 @@ export const en: Dictionary = {
     heading: 'What Tipza is and why it exists',
     items: [
       {
-        image: '/assets/images/Fairness.png',
-        imageAlt: 'Fairness',
+        image: '/assets/images/Fairness.jpg',
+        imageAlt: 'Four café staff in aprons chatting at the counter while one holds the tip jar',
         heading: "Fair splits that match your team's rules",
         body: 'Every workplace is different. Choose equal, hours-based, points, or weighted splits that reflect how your team actually works.',
       },
       {
-        image: '/assets/images/Clarity.png',
-        imageAlt: 'Clarity',
+        image: '/assets/images/Clarity.jpg',
+        imageAlt: 'Two servers looking at the tip breakdown together on a phone',
         heading: 'Clear calculations everyone can follow',
         body: 'Tipza shows the inputs and final shares, so everyone understands the breakdown at a glance.',
       },
       {
-        image: '/assets/images/Speed.png',
-        imageAlt: 'Speed',
+        image: '/assets/images/Speed.jpg',
+        imageAlt: 'A server checking her phone at closing time while a colleague stacks chairs',
         heading: 'Done in minutes, not debates',
         body: 'Add the total, pick a method, and share the result. Spend less time calculating and more time closing the shift.',
       },
