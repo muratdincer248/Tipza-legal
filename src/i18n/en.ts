@@ -7,9 +7,9 @@ export const en: Dictionary = {
   meta: {
     homeTitle: 'Tipza — Fair Tip Splits Made Simple',
     homeDescription:
-      'Tipza helps teams split tips fairly and transparently. Add the total, choose equal, hours, points or custom weights, and share the breakdown.',
+      'Tipza helps teams split tips fairly. Say or type the shift, choose equal, hours, points or custom weights, and share the breakdown. Now with voice splits.',
     homeOgDescription:
-      'Tipza helps teams split tips fairly and transparently. Choose equal, hours, points, or custom weights and share the breakdown.',
+      'Split tips fairly and transparently. Dictate your shift with Voice-to-Split or type it in, pick equal, hours, points or custom weights, and share the breakdown.',
   },
 
   nav: {
@@ -26,7 +26,7 @@ export const en: Dictionary = {
 
   hero: {
     heading: 'Fair tips, no drama',
-    lead: "Tipza helps service teams split tips fairly and stress free. Just add the total, choose how you want to split it, and Tipza instantly shows everyone's share clearly and consistently.",
+    lead: "Tipza helps service teams split tips fairly and stress free. Speak or type your shift, choose how you want to split it, and Tipza instantly shows everyone's share clearly and consistently.",
     imageAlt: 'Tipza app preview',
   },
 
@@ -49,7 +49,7 @@ export const en: Dictionary = {
         image: '/assets/images/Speed.png',
         imageAlt: 'Speed',
         heading: 'Done in minutes, not debates',
-        body: 'Add the total, pick a method, and share the result. Spend less time calculating and more time closing the shift.',
+        body: 'Dictate the shift or enter it manually, pick a method, and share the result. Spend less time calculating and more time closing the shift.',
       },
     ],
   },
@@ -76,9 +76,63 @@ export const en: Dictionary = {
         body: 'Tipza calculates each person’s share and presents a clean breakdown you can share with the team.',
       },
     ],
+    voice: {
+      heading: 'Prefer to talk? Go hands-free.',
+      body: 'Tap the round voice button in the bottom bar and say the total, who worked, their hours and the date. Tipza fills in the first three steps for you, so you only review and share.',
+      linkLabel: 'See Voice-to-Split',
+    },
     note: {
       heading: 'Tipza is a calculator and organizer.',
       body: 'It records tip split calculations you enter and doesn’t collect, hold, or distribute funds. Payments, payroll, and tax compliance stay with your team and employer.',
+    },
+  },
+
+  voice: {
+    eyebrow: 'New · Voice-to-Split',
+    heading: 'Say the shift. Tipza fills in the split.',
+    lead: 'Tap the voice button, say the total and who worked, and the New Split screen fills itself in: matched to your team and ready to review.',
+    features: [
+      {
+        heading: 'One tap to talk',
+        body: 'The round voice button sits on the right of the bottom bar. Tap it and the bar turns into a live waveform. Tap again to stop.',
+      },
+      {
+        heading: 'Dictate and fill',
+        body: 'Say the total, who worked, their hours or weights, and the date. Tipza matches the names to your existing team members.',
+      },
+      {
+        heading: 'Fix it by voice',
+        body: 'Tweak the total, change someone’s hours, or add or remove a teammate without retyping.',
+      },
+      {
+        heading: 'You stay in control',
+        body: 'Tipza doesn’t talk back. You review every number, then swipe to approve.',
+      },
+    ],
+    stepsLabel: 'Voice-to-Split demo steps',
+    steps: ['Speak', 'Auto-fill', 'Edit by voice', 'Approve'],
+    play: 'Play demo',
+    pause: 'Pause demo',
+    packaging: [
+      '3 free voice splits on Free',
+      'Unlimited voice splits with Tipza Pro',
+      'Works in EN, DE, ES, TR',
+    ],
+    demo: {
+      label:
+        'Animated demo: a manager says "€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4." Tipza fills in the New Split screen with the matched team members and their shares, then a spoken follow-up changes Maya to 6.5 hours and adds Lukas for 3 hours before the split is approved.',
+      youSay: 'You say',
+      followUpLabel: 'Follow-up',
+      prompt: '€340 in tips tonight. Alex worked 8 hours, Maya 6, Sam 4.',
+      followUp: 'Make Maya 6.5 hours and add Lukas for 3 hours',
+      listening: 'Listening…',
+      filled: 'Filled from your voice · review',
+      approved: 'Approved',
+      screenTitle: 'New split',
+      date: 'Today',
+      team: 'Team members',
+      swipe: 'Swipe to approve',
+      left: 'left',
     },
   },
 
@@ -112,7 +166,13 @@ export const en: Dictionary = {
     badgeAlt: 'Tipza Pro',
     heading: 'Upgrade to Pro',
     lead: 'Ideal for larger teams and frequent tip pooling—more control, more clarity, less friction.',
-    benefits: ['Unlimited team members', 'Detailed statistics', 'Priority support'],
+    benefits: [
+      'Unlimited team members',
+      'Unlimited voice splits',
+      'Detailed statistics',
+      'Priority support',
+    ],
+    voiceNote: 'Free accounts include 3 voice splits to try it out.',
   },
 
   faq: {
@@ -145,9 +205,14 @@ export const en: Dictionary = {
           'These methods help you sign in quickly and keep your data available across devices. Tipza only requests what’s needed for authentication and basic profile info.',
       },
       {
+        question: 'How does Voice-to-Split work?',
+        answer:
+          'Tap the round voice button on the right of the bottom bar and say your shift naturally: the total tips, who worked, their hours or weights, and the date. Tipza fills in the <strong>New Split</strong> screen and matches the names to your existing team members. It doesn’t talk back. You review everything, make quick spoken corrections if needed (change the total, adjust hours, add or remove a teammate), and swipe to approve. Voice-to-Split works in English, German, Spanish and Turkish.',
+      },
+      {
         question: 'What is Tipza Pro?',
         answer:
-          'Tipza Pro is an upgraded tier that includes <strong>unlimited team members</strong>, <strong>detailed statistics and reports</strong> (trends, shift comparisons, month-over-month tracking), and <strong>priority support</strong>. You can upgrade from within the app.',
+          'Tipza Pro is an upgraded tier that includes <strong>unlimited team members</strong>, <strong>unlimited voice splits</strong>, <strong>detailed statistics and reports</strong> (trends, shift comparisons, month-over-month tracking), and <strong>priority support</strong>. You can upgrade from within the app.',
       },
       {
         question: 'How do Pro data insights work in the app?',

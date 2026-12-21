@@ -843,6 +843,14 @@ h1 {
   color: rgba(255, 255, 255, 0.95);
 }
 
+.pro-card .pro-content .pro-voice-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-color-inverse-disabled);
+  text-align: left;
+}
+
 /* Smart app download: QR on desktop, both store badges on mobile. */
 .app-download-cta {
   width: 100%;

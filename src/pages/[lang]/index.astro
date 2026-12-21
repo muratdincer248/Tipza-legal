@@ -3,6 +3,7 @@ import MarketingLayout from '~/layouts/MarketingLayout.astro';
 import Hero from '~/components/marketing/Hero.astro';
 import PurposeSection from '~/components/marketing/PurposeSection.astro';
 import HowItWorks from '~/components/marketing/HowItWorks.astro';
+import VoiceSplitSection from '~/components/marketing/VoiceSplitSection.astro';
 import Benefits from '~/components/marketing/Benefits.astro';
 import ProSection from '~/components/marketing/ProSection.astro';
 import FaqSection from '~/components/marketing/FaqSection.astro';
@@ -46,6 +47,7 @@ const teaserArticles = (await articlesIn(locale)).slice(0, 3);
   <Hero copy={dict.hero} appDownload={dict.appDownload} />
   <PurposeSection copy={dict.purpose} />
   <HowItWorks copy={dict.how} />
+  <VoiceSplitSection copy={dict.voice} locale={locale} />
   <Benefits copy={dict.benefits} />
   <ProSection copy={dict.pro} />
   <FaqSection copy={dict.faq} />

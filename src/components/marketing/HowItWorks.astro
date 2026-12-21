@@ -29,9 +29,106 @@ const { copy } = Astro.props;
       }
     </div>
 
+    <a class="how-voice" href="#voice-to-split">
+      <span class="how-voice-orb" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="how-voice-text">
+        <strong>{copy.voice.heading}</strong>
+        <span>{copy.voice.body}</span>
+      </span>
+      <span class="how-voice-link">{copy.voice.linkLabel} <span aria-hidden="true">→</span></span>
+    </a>
+
     <div class="note">
       <strong>{copy.note.heading}</strong>
       <span>{copy.note.body}</span>
     </div>
   </div>
 </section>
+
+<style>
+  .how-voice {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(2, 146, 92, 0.28);
+    background: linear-gradient(90deg, rgba(6, 188, 120, 0.12), rgba(255, 255, 255, 0.62));
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 160ms ease, background 160ms ease;
+  }
+
+  .how-voice:hover {
+    border-color: rgba(2, 146, 92, 0.55);
+  }
+
+  .how-voice-orb {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: linear-gradient(145deg, #06bc78, #02925c);
+    box-shadow: 0 6px 14px rgba(2, 146, 92, 0.3);
+  }
+
+  .how-voice-orb i {
+    width: 3px;
+    height: 12px;
+    border-radius: 2px;
+    background: #fff;
+  }
+
+  .how-voice-orb i:nth-child(2) {
+    height: 18px;
+  }
+
+  .how-voice-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .how-voice-text strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+
+  .how-voice-text span {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(10, 7, 5, 0.78);
+  }
+
+  .how-voice-link {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--green-20);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .how-voice {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .how-voice-text {
+      flex: 1 1 calc(100% - 54px);
+    }
+
+    .how-voice-link {
+      margin-left: 54px;
+    }
+  }
+</style>
