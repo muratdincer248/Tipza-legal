@@ -184,7 +184,30 @@ export const en: Dictionary = {
       heading: 'Account and data deletion',
       body: 'How to delete your account and your data',
     },
+    contactForm: { heading: 'Contact form', body: 'Send us a message from the website' },
+    impressum: { heading: 'Legal notice', body: 'Provider details pursuant to § 5 DDG' },
     supportEmail: { heading: 'Support email' },
+  },
+
+  contactPage: {
+    title: 'Contact – Tipza',
+    heading: 'Contact',
+    description:
+      'Send the Tipza team a message about the app, your account or this website. We usually reply within a few working days.',
+    lead: 'Questions about the app, your account or this website? Send us a message and we will get back to you by email.',
+    nameLabel: 'Name',
+    emailLabel: 'Email',
+    subjectLabel: 'Subject',
+    messageLabel: 'Message',
+    submit: 'Send message',
+    sending: 'Sending…',
+    privacyNoticeBefore:
+      'We use the details you enter only to answer your message and delete them once your request is resolved. More in our ',
+    privacyNoticeLink: 'privacy policy',
+    privacyNoticeAfter: '.',
+    sent: 'Thank you. Your message has been sent, and we will reply by email.',
+    invalid: 'Please fill in every field and check your email address.',
+    failed: 'Your message could not be sent. Please try again, or email us directly at',
   },
 
   footer: {
@@ -193,6 +216,8 @@ export const en: Dictionary = {
     privacy: 'Privacy',
     terms: 'Terms',
     accountDeletion: 'Account deletion',
+    contact: 'Contact',
+    impressum: 'Legal Notice',
   },
 
   blog: {

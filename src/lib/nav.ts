@@ -28,4 +28,6 @@ export const footerNav = (dict: Dictionary, base: string): NavLink[] => [
   { href: `${base}privacy/`, label: dict.footer.privacy },
   { href: `${base}terms/`, label: dict.footer.terms },
   { href: `${base}account-deletion/`, label: dict.footer.accountDeletion },
+  { href: `${base}contact/`, label: dict.footer.contact },
+  { href: `${base}impressum/`, label: dict.footer.impressum },
 ];
