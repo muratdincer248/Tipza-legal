@@ -193,7 +193,7 @@ export const en: Dictionary = {
     title: 'Contact – Tipza',
     heading: 'Contact',
     description:
-      'Send the Tipza team a message about the app, your account or this website. We usually reply within a few working days.',
+      'Send the Tipza team a message about the app, your account or this website.',
     lead: 'Questions about the app, your account or this website? Send us a message and we will get back to you by email.',
     nameLabel: 'Name',
     emailLabel: 'Email',
