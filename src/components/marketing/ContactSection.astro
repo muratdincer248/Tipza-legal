@@ -7,14 +7,19 @@ interface Props {
   privacyHref: string;
   termsHref: string;
   accountDeletionHref: string;
+  contactFormHref: string;
+  impressumHref: string;
 }
 
-const { copy, privacyHref, termsHref, accountDeletionHref } = Astro.props;
+const { copy, privacyHref, termsHref, accountDeletionHref, contactFormHref, impressumHref } =
+  Astro.props;
 
 const cards = [
+  { href: contactFormHref, icon: '/assets/images/Message.svg', ...copy.contactForm },
   { href: privacyHref, icon: '/assets/images/Privacy.svg', ...copy.privacy },
   { href: termsHref, icon: '/assets/images/Terms.svg', ...copy.terms },
   { href: accountDeletionHref, icon: '/assets/images/User-remove.svg', ...copy.accountDeletion },
+  { href: impressumHref, icon: '/assets/images/Legal-notice.svg', ...copy.impressum },
 ];
 ---
 

@@ -16,7 +16,15 @@ const { copy } = Astro.props;
       {
         copy.items.map((item) => (
           <div class="purpose-item" role="listitem">
-            <img src={item.image} alt={item.imageAlt} class="card-chip-image" loading="lazy" />
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              class="card-chip-image"
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+            />
             <h3>{item.heading}</h3>
             <p>{item.body}</p>
           </div>

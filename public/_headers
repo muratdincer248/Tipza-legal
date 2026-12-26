@@ -7,3 +7,7 @@
 # Astro emits content-hashed filenames under /_astro/, so these are immutable.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Referenced from sent emails, so each version lives in its own folder and is never overwritten.
+/email-assets/*
+  Cache-Control: public, max-age=604800

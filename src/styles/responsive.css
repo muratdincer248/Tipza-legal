@@ -110,7 +110,7 @@
     max-width: calc(100vw - 8px);
   }
   .grid-3 { grid-template-columns: 1fr; }
-  #contact .contact-cards { grid-template-columns: 1fr; }
+  section#contact .contact-cards { grid-template-columns: 1fr; }
   .grid-3 .purpose-item:not(:first-child) .card-chip-image {
     margin-top: 40px;
   }
@@ -120,20 +120,8 @@
   .purpose-item h3 {
     font-size: 20px;
   }
-  /* Make images full-width in the purpose section on mobile */
-  #purpose .card-chip-image {
-    width: 100%;
-    max-width: 100%;
-    max-height: none;
-    margin-left: 0;
-    margin-right: 0;
-    object-fit: contain;
-  }
   .steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .footer-aside { align-items: flex-start; }
-  .footer-badges { justify-content: flex-start; }
-  .footer-links { justify-content: flex-start; }
 }
 
 @media (max-width: 1024px) {
@@ -244,6 +232,10 @@
   .site-header nav ul.open .mobile-store-buttons .store-text-bottom {
     font-size: 15px;
   }
+}
+
+@media (max-width: 560px) {
+  .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Both store badges always show. On small phones they share a row at equal

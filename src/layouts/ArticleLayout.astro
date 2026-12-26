@@ -130,5 +130,5 @@ const jsonLd = articleSchema({ article, author, image: ogImage, crumbs, title })
     </div>
   </main>
 
-  <Footer links={footerNav(dict, base)} fineprint={dict.footer.fineprint} />
+  <Footer groups={footerNav(dict, base)} fineprint={dict.footer.fineprint} label={dict.footer.navLabel} />
 </BaseLayout>

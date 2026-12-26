@@ -1,32 +1,24 @@
 ---
-interface FooterLink {
-  href: string;
+import type { NavGroup } from '~/lib/nav';
+
+interface Props {
+  groups: NavGroup[];
+  fineprint: string;
   label: string;
 }
 
-interface Props {
-  links: FooterLink[];
-  fineprint: string;
-}
-
-const { links, fineprint } = Astro.props;
+const { groups, fineprint, label } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div>
+      <div class="footer-brand">
         <div class="brand">
           <img src="/assets/images/Tipza_Logo.svg" alt="Tipza" class="logo" loading="lazy" />
         </div>
         <p class="fine">© {year} {fineprint}</p>
-      </div>
-
-      <div class="footer-aside">
-        <div class="footer-links" aria-label="Footer links">
-          {links.map((link) => <a href={link.href}>{link.label}</a>)}
-        </div>
         <div class="footer-badges">
           <a
             class="producthunt-badge"
@@ -69,6 +61,23 @@ const year = new Date().getFullYear();
           })();
         </script>
       </div>
+
+      <nav class="footer-nav" aria-label={label}>
+        {
+          groups.map((group) => (
+            <div class="footer-col">
+              <p class="footer-heading">{group.heading}</p>
+              <ul class="footer-links">
+                {group.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
     </div>
   </div>
 </footer>

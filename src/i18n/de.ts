@@ -34,20 +34,20 @@ export const de: Dictionary = {
     heading: 'Was Tipza ist und warum es Tipza gibt',
     items: [
       {
-        image: '/assets/images/Fairness.png',
-        imageAlt: 'Fairness',
+        image: '/assets/images/Fairness.jpg',
+        imageAlt: 'Vier Café-Mitarbeitende in Schürzen unterhalten sich am Tresen, einer hält das Trinkgeldglas',
         heading: 'Faire Aufteilung nach den Regeln deines Teams',
         body: 'Jeder Betrieb ist anders. Wähle eine gleichmäßige Aufteilung, nach Stunden, nach Punkten oder mit eigenen Gewichtungen – so, wie dein Team wirklich arbeitet.',
       },
       {
-        image: '/assets/images/Clarity.png',
-        imageAlt: 'Klarheit',
+        image: '/assets/images/Clarity.jpg',
+        imageAlt: 'Zwei Servicekräfte sehen sich gemeinsam die Trinkgeldaufteilung auf einem Handy an',
         heading: 'Nachvollziehbare Berechnungen für alle',
         body: 'Tipza zeigt die Eingaben und die endgültigen Anteile, damit alle die Aufteilung auf einen Blick verstehen.',
       },
       {
-        image: '/assets/images/Speed.png',
-        imageAlt: 'Geschwindigkeit',
+        image: '/assets/images/Speed.jpg',
+        imageAlt: 'Eine Servicekraft schaut bei Feierabend aufs Handy, während ein Kollege die Stühle hochstellt',
         heading: 'In Minuten erledigt, statt lange zu diskutieren',
         body: 'Schicht einsprechen oder von Hand eingeben, Methode wählen, Ergebnis teilen. Weniger Zeit fürs Rechnen, mehr Zeit für den Schichtabschluss.',
       },
@@ -243,7 +243,31 @@ export const de: Dictionary = {
       heading: 'Konto und Daten löschen',
       body: 'So löschst du dein Konto und deine Daten',
     },
+    contactForm: { heading: 'Kontaktformular', body: 'Schreib uns direkt über die Website' },
+    impressum: { heading: 'Impressum', body: 'Anbieterkennzeichnung nach § 5 DDG' },
     supportEmail: { heading: 'Support-E-Mail' },
+  },
+
+  contactPage: {
+    title: 'Kontakt – Tipza',
+    heading: 'Kontakt',
+    description:
+      'Schreib dem Tipza-Team eine Nachricht zur App, zu deinem Konto oder zu dieser Website.',
+    lead: 'Fragen zur App, zu deinem Konto oder zu dieser Website? Schreib uns eine Nachricht – wir antworten dir per E-Mail.',
+    nameLabel: 'Name',
+    emailLabel: 'E-Mail',
+    subjectLabel: 'Betreff',
+    messageLabel: 'Nachricht',
+    submit: 'Nachricht senden',
+    sending: 'Wird gesendet…',
+    privacyNoticeBefore:
+      'Wir verwenden deine Angaben nur, um deine Nachricht zu beantworten, und löschen sie, sobald dein Anliegen erledigt ist. Mehr dazu in unserer ',
+    privacyNoticeLink: 'Datenschutzerklärung',
+    privacyNoticeAfter: '.',
+    sent: 'Danke! Deine Nachricht wurde gesendet. Wir antworten dir per E-Mail.',
+    invalid: 'Bitte fülle alle Felder aus und prüfe deine E-Mail-Adresse.',
+    failed:
+      'Deine Nachricht konnte nicht gesendet werden. Bitte versuch es erneut oder schreib uns direkt an',
   },
 
   footer: {
@@ -252,6 +276,12 @@ export const de: Dictionary = {
     privacy: 'Datenschutz',
     terms: 'Nutzungsbedingungen',
     accountDeletion: 'Konto löschen',
+    contact: 'Kontakt',
+    impressum: 'Impressum',
+    productHeading: 'Produkt',
+    resourcesHeading: 'Ressourcen',
+    legalHeading: 'Rechtliches',
+    navLabel: 'Fußzeile',
   },
 
   blog: {

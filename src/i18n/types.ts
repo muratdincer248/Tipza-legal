@@ -141,7 +141,31 @@ export interface Dictionary {
     privacy: { heading: string; body: string };
     terms: { heading: string; body: string };
     accountDeletion: { heading: string; body: string };
+    contactForm: { heading: string; body: string };
+    impressum: { heading: string; body: string };
     supportEmail: { heading: string };
+  };
+
+  /** The /<locale>/contact/ page. Field limits live in `src/lib/contact.ts`. */
+  contactPage: {
+    title: string;
+    heading: string;
+    description: string;
+    lead: string;
+    nameLabel: string;
+    emailLabel: string;
+    subjectLabel: string;
+    messageLabel: string;
+    submit: string;
+    sending: string;
+    /** Text before the privacy policy link in the GDPR notice. */
+    privacyNoticeBefore: string;
+    privacyNoticeLink: string;
+    privacyNoticeAfter: string;
+    sent: string;
+    invalid: string;
+    /** Shown when the form cannot be delivered; followed by the support address. */
+    failed: string;
   };
 
   footer: {
@@ -149,6 +173,12 @@ export interface Dictionary {
     privacy: string;
     terms: string;
     accountDeletion: string;
+    contact: string;
+    impressum: string;
+    productHeading: string;
+    resourcesHeading: string;
+    legalHeading: string;
+    navLabel: string;
   };
 
   blog: {
