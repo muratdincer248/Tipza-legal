@@ -141,6 +141,10 @@ export interface Dictionary {
     accountDeletion: string;
     contact: string;
     impressum: string;
+    productHeading: string;
+    resourcesHeading: string;
+    legalHeading: string;
+    navLabel: string;
   };
 
   blog: {

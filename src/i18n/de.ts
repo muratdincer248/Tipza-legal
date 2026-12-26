@@ -219,6 +219,10 @@ export const de: Dictionary = {
     accountDeletion: 'Konto löschen',
     contact: 'Kontakt',
     impressum: 'Impressum',
+    productHeading: 'Produkt',
+    resourcesHeading: 'Ressourcen',
+    legalHeading: 'Rechtliches',
+    navLabel: 'Fußzeile',
   },
 
   blog: {
