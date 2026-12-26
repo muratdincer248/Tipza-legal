@@ -7,9 +7,9 @@ export const de: Dictionary = {
   meta: {
     homeTitle: 'Tipza — Trinkgeld einfach und fair aufteilen',
     homeDescription:
-      'Tipza hilft Teams, Trinkgeld fair und transparent aufzuteilen: Betrag eingeben, Methode wählen – gleichmäßig, nach Stunden, Punkten oder Gewichtung.',
+      'Tipza hilft Teams, Trinkgeld fair aufzuteilen: Schicht einsprechen oder eintippen, Methode wählen – gleichmäßig, nach Stunden, Punkten oder Gewichtung.',
     homeOgDescription:
-      'Tipza hilft Teams, Trinkgeld fair und transparent aufzuteilen. Wähle gleichmäßig, nach Stunden, nach Punkten oder eigene Gewichtungen und teile die Übersicht.',
+      'Trinkgeld fair und transparent aufteilen: Schicht per Voice-to-Split einsprechen oder eintippen, Methode wählen und die Übersicht mit dem Team teilen.',
   },
 
   nav: {
@@ -26,7 +26,7 @@ export const de: Dictionary = {
 
   hero: {
     heading: 'Faires Trinkgeld, kein Streit',
-    lead: 'Tipza hilft Service-Teams, Trinkgeld fair und stressfrei aufzuteilen. Gesamtbetrag eingeben, Aufteilung wählen – und Tipza zeigt sofort und nachvollziehbar, wer wie viel bekommt.',
+    lead: 'Tipza hilft Service-Teams, Trinkgeld fair und stressfrei aufzuteilen. Schicht einsprechen oder eintippen, Aufteilung wählen – und Tipza zeigt sofort und nachvollziehbar, wer wie viel bekommt.',
     imageAlt: 'Vorschau der Tipza-App',
   },
 
@@ -49,7 +49,7 @@ export const de: Dictionary = {
         image: '/assets/images/Speed.jpg',
         imageAlt: 'Eine Servicekraft schaut bei Feierabend aufs Handy, während ein Kollege die Stühle hochstellt',
         heading: 'In Minuten erledigt, statt lange zu diskutieren',
-        body: 'Betrag eingeben, Methode wählen, Ergebnis teilen. Weniger Zeit fürs Rechnen, mehr Zeit für den Schichtabschluss.',
+        body: 'Schicht einsprechen oder von Hand eingeben, Methode wählen, Ergebnis teilen. Weniger Zeit fürs Rechnen, mehr Zeit für den Schichtabschluss.',
       },
     ],
   },
@@ -76,9 +76,57 @@ export const de: Dictionary = {
         body: 'Tipza berechnet den Anteil jeder Person und zeigt eine klare Übersicht, die du mit dem Team teilen kannst.',
       },
     ],
+    voice: {
+      heading: 'Lieber sprechen? Geht auch freihändig.',
+      body: 'Tippe auf den runden Sprach-Button in der unteren Leiste und sag Betrag, wer gearbeitet hat, die Stunden und das Datum. Tipza füllt die ersten drei Schritte für dich aus – du prüfst nur noch und teilst.',
+      linkLabel: 'Voice-to-Split ansehen',
+    },
     note: {
       heading: 'Tipza ist ein Rechner und ein Organisationswerkzeug.',
       body: 'Tipza speichert die Trinkgeldberechnungen, die du eingibst, und sammelt, verwahrt oder verteilt kein Geld. Auszahlung, Lohnabrechnung und steuerliche Pflichten bleiben bei deinem Team und deinem Arbeitgeber.',
+    },
+  },
+
+  voice: {
+    eyebrow: 'Neu · Voice-to-Split',
+    heading: 'Schicht einsprechen. Tipza füllt den Split aus.',
+    lead: 'Schicht einmal einsprechen, dann den ausgefüllten Split prüfen.',
+    features: [
+      {
+        heading: 'Ein Tipp zum Sprechen',
+        body: 'Sprach-Button antippen zum Starten und Stoppen.',
+      },
+      {
+        heading: 'Einsprechen und ausfüllen',
+        body: 'Betrag, Team, Stunden und Datum ansagen.',
+      },
+      {
+        heading: 'Per Sprache korrigieren',
+        body: 'Stunden oder Team ändern, ohne zu tippen.',
+      },
+      {
+        heading: 'Du behältst die Kontrolle',
+        body: 'Jede Zahl prüfen, dann zum Bestätigen wischen.',
+      },
+    ],
+    stepsLabel: 'Schritte der Voice-to-Split-Demo',
+    steps: ['Sprechen', 'Ausfüllen', 'Korrigieren', 'Bestätigen'],
+    play: 'Demo abspielen',
+    pause: 'Demo pausieren',
+    packaging: ['3 kostenlose Sprach-Splits', 'Unbegrenzt mit Pro', 'DE · EN · ES · TR'],
+    demo: {
+      label:
+        'Animierte Demo: Eine Schichtleitung sagt „340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.“ Tipza füllt den Bildschirm „Neuer Split“ mit den zugeordneten Teammitgliedern und ihren Stunden aus. Eine gesprochene Korrektur setzt Maya auf 6,5 Stunden und fügt Lukas mit 3 Stunden hinzu, bevor der Split bestätigt wird.',
+      youSay: 'Du sagst',
+      followUpLabel: 'Korrektur',
+      prompt: '340 Euro Trinkgeld heute Abend. Alex hat 8 Stunden gearbeitet, Maya 6, Sam 4.',
+      followUp: 'Maya auf 6,5 Stunden und Lukas mit 3 Stunden dazu',
+      approved: 'Bestätigt',
+      screenTitle: 'Neuer Split',
+      date: 'Heute',
+      team: 'Teammitglieder',
+      hoursHint: 'Arbeitsstunden für jedes Teammitglied hinzufügen.',
+      swipe: 'Zum Bestätigen wischen',
     },
   },
 
@@ -112,7 +160,13 @@ export const de: Dictionary = {
     badgeAlt: 'Tipza Pro',
     heading: 'Auf Pro upgraden',
     lead: 'Ideal für größere Teams und häufiges Tip Pooling – mehr Kontrolle, mehr Klarheit, weniger Reibung.',
-    benefits: ['Unbegrenzt viele Teammitglieder', 'Detaillierte Statistiken', 'Priorisierter Support'],
+    benefits: [
+      'Unbegrenzt viele Teammitglieder',
+      'Unbegrenzte Sprach-Splits',
+      'Detaillierte Statistiken',
+      'Priorisierter Support',
+    ],
+    voiceNote: 'Free-Konten enthalten 3 Sprach-Splits zum Ausprobieren.',
   },
 
   faq: {
@@ -145,9 +199,14 @@ export const de: Dictionary = {
           'Damit meldest du dich schnell an und deine Daten stehen auf allen Geräten bereit. Tipza fragt nur die Daten ab, die für die Anmeldung und grundlegende Profilinformationen nötig sind.',
       },
       {
+        question: 'Wie funktioniert Voice-to-Split?',
+        answer:
+          'Tippe auf den runden Sprach-Button rechts in der unteren Leiste und sprich deine Schicht ganz natürlich ein: das Trinkgeld insgesamt, wer gearbeitet hat, Stunden oder Gewichtungen und das Datum. Tipza füllt den Bildschirm <strong>Neuer Split</strong> aus und ordnet die Namen deinen bestehenden Teammitgliedern zu. Tipza antwortet nicht per Sprache: Du prüfst alles, korrigierst bei Bedarf kurz per Sprache (Betrag ändern, Stunden anpassen, jemanden hinzufügen oder entfernen) und wischst zum Bestätigen. Voice-to-Split funktioniert auf Deutsch, Englisch, Spanisch und Türkisch.',
+      },
+      {
         question: 'Was ist Tipza Pro?',
         answer:
-          'Tipza Pro ist die erweiterte Version mit <strong>unbegrenzt vielen Teammitgliedern</strong>, <strong>detaillierten Statistiken und Berichten</strong> (Entwicklungen, Schichtvergleiche, Monatsvergleiche) und <strong>priorisiertem Support</strong>. Du kannst direkt in der App upgraden.',
+          'Tipza Pro ist die erweiterte Version mit <strong>unbegrenzt vielen Teammitgliedern</strong>, <strong>unbegrenzten Sprach-Splits</strong>, <strong>detaillierten Statistiken und Berichten</strong> (Entwicklungen, Schichtvergleiche, Monatsvergleiche) und <strong>priorisiertem Support</strong>. Du kannst direkt in der App upgraden.',
       },
       {
         question: 'Wie funktionieren die Pro-Auswertungen in der App?',

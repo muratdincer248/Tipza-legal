@@ -58,7 +58,39 @@ export interface Dictionary {
     lead: string;
     stepsLabel: string;
     steps: Step[];
+    /** Hands-free callout beside the manual steps, linking to the voice section. */
+    voice: { heading: string; body: string; linkLabel: string };
     note: { heading: string; body: string };
+  };
+
+  /** Homepage Voice-to-Split spotlight and its animated phone demo. */
+  voice: {
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    features: Step[];
+    /** Accessible label for the demo step switcher. */
+    stepsLabel: string;
+    /** One label per demo stage: speak, auto-fill, voice edit, approve. */
+    steps: [string, string, string, string];
+    play: string;
+    pause: string;
+    packaging: string[];
+    demo: {
+      /** Text alternative for the whole animated demo. */
+      label: string;
+      youSay: string;
+      followUpLabel: string;
+      prompt: string;
+      followUp: string;
+      approved: string;
+      screenTitle: string;
+      date: string;
+      team: string;
+      /** Helper line under the team member rows. */
+      hoursHint: string;
+      swipe: string;
+    };
   };
 
   benefits: {
@@ -73,6 +105,8 @@ export interface Dictionary {
     heading: string;
     lead: string;
     benefits: string[];
+    /** Muted line under the checklist about the Free voice split allowance. */
+    voiceNote: string;
   };
 
   faq: {

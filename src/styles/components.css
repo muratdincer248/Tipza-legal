@@ -854,7 +854,15 @@ section#contact .contact-cards {
   color: rgba(255, 255, 255, 0.95);
 }
 
-/* Smart app download: QR on desktop, platform store badge on mobile. */
+.pro-card .pro-content .pro-voice-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-color-inverse-disabled);
+  text-align: left;
+}
+
+/* Smart app download: QR on desktop, both store badges on mobile. */
 .app-download-cta {
   width: 100%;
 }
@@ -1302,20 +1310,4 @@ section#contact .contact-cards {
     flex-direction: column;
     margin-top: 0;
   }
-}
-
-html[data-platform='ios'] .store-btn--mobile[data-store='google'],
-html[data-platform='ios'] .store-btn--all[data-store='google'] {
-  display: none;
-}
-
-html[data-platform='android'] .store-btn--mobile[data-store='apple'],
-html[data-platform='android'] .store-btn--all[data-store='apple'] {
-  display: none;
-}
-
-/* Download page always shows both stores; platform filtering is for marketing CTAs. */
-html[data-platform='ios'] .download-page-inner .store-btn--mobile[data-store='google'],
-html[data-platform='android'] .download-page-inner .store-btn--mobile[data-store='apple'] {
-  display: inline-flex;
 }
