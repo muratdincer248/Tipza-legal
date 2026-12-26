@@ -69,9 +69,7 @@
 }
 
 .contact-actions .btn:disabled {
-  opacity: 0.7;
   cursor: progress;
-  transform: none;
 }
 
 .contact-status-region:not(:has(> :not([hidden]))) {

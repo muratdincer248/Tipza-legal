@@ -102,19 +102,22 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #ffc832, #ff9500);
-  color: white;
-  box-shadow: 0 18px 34px rgba(255, 180, 0, 0.25);
-}
-
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 22px 40px rgba(255, 180, 0, 0.30); }
-
-.btn-black {
   background: var(--neutral-99);
+  color: var(--neutral-00);
+  font-weight: 600;
   box-shadow: 0 18px 34px rgba(10, 7, 5, 0.22);
 }
 
-.btn-black:hover { box-shadow: 0 22px 40px rgba(10, 7, 5, 0.26); }
+.btn-primary:hover { background: var(--neutral-90); transform: translateY(-1px); box-shadow: 0 22px 40px rgba(10, 7, 5, 0.26); }
+
+.btn-primary:focus-visible { outline: 3px solid var(--brand-10); outline-offset: 3px; }
+
+.btn-primary:disabled {
+  background: var(--neutral-90);
+  color: var(--text-color-inverse-disabled);
+  box-shadow: none;
+  transform: none;
+}
 
 .btn-secondary {
   background: rgba(255,255,255,0.65);
@@ -296,7 +299,7 @@ h1 {
   padding: 46px 0;
 }
 
-#contact {
+section#contact {
   padding-bottom: 92px;
 }
 
