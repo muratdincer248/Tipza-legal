@@ -1,0 +1,163 @@
+---
+import LegalLayout from '~/layouts/LegalLayout.astro';
+import { LOCALES, localeBase, type Locale } from '~/config/locales';
+import { site } from '~/config/site';
+import { getDictionary } from '~/i18n';
+import { CONTACT_ENDPOINT, CONTACT_HONEYPOT, CONTACT_LIMITS } from '~/lib/contact';
+import { pageSchema } from '~/lib/schema';
+import { symmetricAlternates } from '~/lib/translations';
+import '~/styles/contact.css';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const dict = getDictionary(locale);
+const copy = dict.contactPage;
+const base = localeBase(locale);
+const path = 'contact/';
+---
+
+<LegalLayout
+  locale={locale}
+  path={path}
+  alternates={symmetricAlternates(path)}
+  title={copy.title}
+  heading={copy.heading}
+  description={copy.description}
+  jsonLd={pageSchema({ locale, path, title: copy.title, description: copy.description })}
+>
+  <p>{copy.lead}</p>
+
+  <form class="contact-form" method="post" action={CONTACT_ENDPOINT} data-contact-form>
+    <input type="hidden" name="lang" value={locale} />
+
+    <div class="contact-hp" aria-hidden="true">
+      <label>
+        Company
+        <input type="text" name={CONTACT_HONEYPOT} tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="contact-row">
+      <label class="contact-field">
+        <span>{copy.nameLabel}</span>
+        <input type="text" name="name" required maxlength={CONTACT_LIMITS.name} autocomplete="name" />
+      </label>
+      <label class="contact-field">
+        <span>{copy.emailLabel}</span>
+        <input
+          type="email"
+          name="email"
+          required
+          maxlength={CONTACT_LIMITS.email}
+          autocomplete="email"
+        />
+      </label>
+    </div>
+
+    <label class="contact-field">
+      <span>{copy.subjectLabel}</span>
+      <input type="text" name="subject" required maxlength={CONTACT_LIMITS.subject} />
+    </label>
+
+    <label class="contact-field">
+      <span>{copy.messageLabel}</span>
+      <textarea name="message" rows="7" required maxlength={CONTACT_LIMITS.message}></textarea>
+    </label>
+
+    <p class="contact-privacy">
+      {copy.privacyNoticeBefore}<a href={`${base}privacy/`}>{copy.privacyNoticeLink}</a>{
+        copy.privacyNoticeAfter
+      }
+    </p>
+
+    <div class="contact-actions">
+      <button type="submit" class="btn btn-primary" data-label-sending={copy.sending}>
+        {copy.submit}
+      </button>
+    </div>
+
+    <div class="contact-status-region" role="status" aria-live="polite">
+      <p class="contact-status contact-status--sent" data-contact-status="sent" hidden>
+        {copy.sent}
+      </p>
+      <p class="contact-status contact-status--error" data-contact-status="invalid" hidden>
+        {copy.invalid}
+      </p>
+      <p class="contact-status contact-status--error" data-contact-status="failed" hidden>
+        {copy.failed}
+        <a href={`mailto:${site.supportEmail}`} data-contact-mailto>{site.supportEmail}</a>.
+      </p>
+    </div>
+  </form>
+</LegalLayout>
+
+<script>
+  import type { ContactStatus } from '~/lib/contact';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const idleLabel = button.textContent ?? '';
+    const mailto = form.querySelector<HTMLAnchorElement>('[data-contact-mailto]');
+    const mailtoBase = mailto?.href.split('?')[0] ?? '';
+
+    const show = (status: ContactStatus | null) => {
+      for (const element of form.querySelectorAll<HTMLElement>('[data-contact-status]')) {
+        element.hidden = element.dataset.contactStatus !== status;
+        if (!element.hidden) element.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    };
+
+    /* A failed send should not cost the visitor what they typed: the fallback
+       link opens their mail app with the message already filled in. */
+    const prefillMailto = (data: FormData) => {
+      if (!mailto) return;
+      const params = new URLSearchParams({
+        subject: String(data.get('subject') ?? ''),
+        body: `${data.get('message') ?? ''}\n\n${data.get('name') ?? ''}`,
+      });
+      mailto.href = `${mailtoBase}?${params.toString().replace(/\+/g, '%20')}`;
+    };
+
+    /* The no-JavaScript path: the function redirects back with `?status=`. */
+    const returned = new URLSearchParams(location.search).get('status');
+    if (returned === 'sent' || returned === 'invalid' || returned === 'failed') {
+      show(returned);
+      history.replaceState(null, '', location.pathname);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const body = new URLSearchParams();
+      for (const [key, value] of data) if (typeof value === 'string') body.append(key, value);
+
+      button.disabled = true;
+      button.textContent = button.dataset.labelSending ?? idleLabel;
+      show(null);
+
+      let status: ContactStatus = 'failed';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body,
+        });
+        const result = (await response.json().catch(() => ({}))) as { status?: ContactStatus };
+        if (result.status === 'sent' || result.status === 'invalid') status = result.status;
+      } catch {
+        /* Offline, or a host with no function behind the endpoint. */
+      }
+
+      if (status === 'sent') form.reset();
+      if (status === 'failed') prefillMailto(data);
+      show(status);
+      button.disabled = false;
+      button.textContent = idleLabel;
+    });
+  }
+</script>

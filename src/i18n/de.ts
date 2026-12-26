@@ -184,7 +184,31 @@ export const de: Dictionary = {
       heading: 'Konto und Daten löschen',
       body: 'So löschst du dein Konto und deine Daten',
     },
+    contactForm: { heading: 'Kontaktformular', body: 'Schreib uns direkt über die Website' },
+    impressum: { heading: 'Impressum', body: 'Anbieterkennzeichnung nach § 5 DDG' },
     supportEmail: { heading: 'Support-E-Mail' },
+  },
+
+  contactPage: {
+    title: 'Kontakt – Tipza',
+    heading: 'Kontakt',
+    description:
+      'Schreib dem Tipza-Team eine Nachricht zur App, zu deinem Konto oder zu dieser Website.',
+    lead: 'Fragen zur App, zu deinem Konto oder zu dieser Website? Schreib uns eine Nachricht – wir antworten dir per E-Mail.',
+    nameLabel: 'Name',
+    emailLabel: 'E-Mail',
+    subjectLabel: 'Betreff',
+    messageLabel: 'Nachricht',
+    submit: 'Nachricht senden',
+    sending: 'Wird gesendet…',
+    privacyNoticeBefore:
+      'Wir verwenden deine Angaben nur, um deine Nachricht zu beantworten, und löschen sie, sobald dein Anliegen erledigt ist. Mehr dazu in unserer ',
+    privacyNoticeLink: 'Datenschutzerklärung',
+    privacyNoticeAfter: '.',
+    sent: 'Danke! Deine Nachricht wurde gesendet. Wir antworten dir per E-Mail.',
+    invalid: 'Bitte fülle alle Felder aus und prüfe deine E-Mail-Adresse.',
+    failed:
+      'Deine Nachricht konnte nicht gesendet werden. Bitte versuch es erneut oder schreib uns direkt an',
   },
 
   footer: {
@@ -193,6 +217,8 @@ export const de: Dictionary = {
     privacy: 'Datenschutz',
     terms: 'Nutzungsbedingungen',
     accountDeletion: 'Konto löschen',
+    contact: 'Kontakt',
+    impressum: 'Impressum',
   },
 
   blog: {
