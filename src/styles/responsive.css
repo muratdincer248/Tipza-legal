@@ -110,7 +110,7 @@
     max-width: calc(100vw - 8px);
   }
   .grid-3 { grid-template-columns: 1fr; }
-  #contact .contact-cards { grid-template-columns: 1fr; }
+  section#contact .contact-cards { grid-template-columns: 1fr; }
   .grid-3 .purpose-item:not(:first-child) .card-chip-image {
     margin-top: 40px;
   }
