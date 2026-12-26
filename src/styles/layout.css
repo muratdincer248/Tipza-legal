@@ -103,24 +103,18 @@
   flex-shrink: 0;
 }
 
+/* A shared height keeps the two badges level in one row; their artwork has
+   different aspect ratios, so width follows. */
 .peerpush-badge img,
 .producthunt-badge img {
   display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.producthunt-badge img {
-  width: 250px;
+  width: auto;
+  height: 44px;
 }
 
 /* Author `display` beats the browser rule for [hidden]. */
 .producthunt-badge[hidden] {
   display: none;
-}
-
-.peerpush-badge img {
-  width: 230px;
 }
 
 .fine {
