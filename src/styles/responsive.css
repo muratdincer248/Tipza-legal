@@ -122,9 +122,6 @@
   }
   .steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .footer-aside { align-items: flex-start; }
-  .footer-badges { justify-content: flex-start; }
-  .footer-links { justify-content: flex-start; }
 }
 
 @media (max-width: 1024px) {
@@ -235,6 +232,10 @@
   .site-header nav ul.open .mobile-store-buttons .store-text-bottom {
     font-size: 15px;
   }
+}
+
+@media (max-width: 560px) {
+  .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

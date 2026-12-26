@@ -218,6 +218,10 @@ export const en: Dictionary = {
     accountDeletion: 'Account deletion',
     contact: 'Contact',
     impressum: 'Legal Notice',
+    productHeading: 'Product',
+    resourcesHeading: 'Resources',
+    legalHeading: 'Legal',
+    navLabel: 'Footer',
   },
 
   blog: {
